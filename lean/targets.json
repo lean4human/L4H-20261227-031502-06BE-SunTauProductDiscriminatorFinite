@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-031502-06BE-SunTauProductDiscriminatorFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e8f5f6d101060e57f432f2b9399646bdc4e0ad79c0d9fcdc22717ee5173d0f57",
+      "source": {
+        "revision": "39a26f97cfab47ef5e71ba0001b4f29ece4b1272",
+        "path": "README.md",
+        "sha256": "713b3ceb3d15bbb385bc7b4eae7f9cb6d088e1b2803fa7b142fe0247213b16be",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A392667, revision seventeen, lines five through seven, finite verification and exact exceptional values.",
+        "prior_credit": "Zhi-Wei Sun reported the finite range and supplied the table. Michel Marcus contributed a PARI program. In Open Math Agents, longvvy checked the nonexceptional cases through one hundred. The proposed extension by jmillertasirio reaches two hundred and identifies both exceptional values."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\tau(k)$ be Ramanujan’s tau function, defined by the formal power series\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}.$$\nSet $c(k)=\\tau(k)(\\tau(k)-1)$. For each integer $n\\ge1$, let $a(n)$, when it exists, be the least positive integer $m$ for which $c(1),\\ldots,c(n)$ are pairwise incongruent modulo $m$.\n\nFor every $1\\le n\\le13585$, the minimum $a(n)$ exists. In this range $a(1)=1$, $a(37)=5^4=625$, and $a(n)$ is prime at every other index.",
+          "title": "Separating Ramanujan tau products through the verified range",
+          "value": "This test checks every minimum through the reported endpoint, including the part beyond the printed and linked tables."
+        },
+        "zh": {
+          "statement": "用形式幂级数恒等式\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}$$\n定义拉马努金函数 $\\tau(k)$。令 $c(k)=\\tau(k)(\\tau(k)-1)$。对每个整数 $n\\ge1$，若存在正整数 $m$ 使 $c(1),\\ldots,c(n)$ 模 $m$ 两两不同余，就将这样的最小正整数记为 $a(n)$。\n\n对所有 $1\\le n\\le13585$，最小值 $a(n)$ 都存在。其中 $a(1)=1$，$a(37)=5^4=625$，其余下标对应的 $a(n)$ 均为素数。",
+          "title": "拉马努金函数值乘积在已核验范围内的最小区分模数",
+          "value": "这项核验要检查到作者报告的最后一个下标，包括正文和附表都未列出数值的部分。"
+        }
+      }
+    }
+  }
 }
