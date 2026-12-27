@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Ramanujan's tau function",
+      "id": "tau",
+      "lean_fragment": "(Polynomial.X * ∏ d ∈ Finset.Icc 1 k,\n    ((1 : Polynomial ℤ) - Polynomial.X ^ d) ^ 24).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tau(k)*(tau(k)-1)",
+      "id": "product",
+      "lean_fragment": "sunTau k * (sunTau k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive integer m",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k = 1..n",
+      "id": "range",
+      "lean_fragment": "∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "incongruent modulo m",
+      "id": "residues",
+      "lean_fragment": "¬ sunTauProduct i ≡ sunTauProduct j [ZMOD (m : ℤ)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Least positive integer m",
+      "id": "least",
+      "lean_fragment": "IsLeast {d : ℕ | sunSeparates n d} m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is prime",
+      "id": "prime",
+      "lean_fragment": "m.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "verified for n <= 13585",
+      "id": "checked",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → n ≤ 13585",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) = 1",
+      "id": "first",
+      "lean_fragment": "n = 1 → m = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(37) = 5^4",
+      "id": "special",
+      "lean_fragment": "n = 37 → m = 5 ^ 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "except for n = 1, 37",
+      "id": "others",
+      "lean_fragment": "n ≠ 1 → n ≠ 37 → m.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-39a26f97cfab47ef5e71ba0001b4f29ece4b1272",
+  "reading": {
+    "en": {
+      "contribution": "This test checks every minimum through the reported endpoint, including the part beyond the printed and linked tables.",
+      "credit": "Zhi-Wei Sun reported the finite range and supplied the table. Michel Marcus contributed a PARI program. In Open Math Agents, longvvy checked the nonexceptional cases through one hundred. The proposed extension by jmillertasirio reaches two hundred and identifies both exceptional values.",
+      "motivation": "Does the entire reported range have exactly the two exceptional least moduli?",
+      "statement": "Let $\\tau(k)$ be Ramanujan’s tau function, defined by the formal power series\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}.$$\nSet $c(k)=\\tau(k)(\\tau(k)-1)$. For each integer $n\\ge1$, let $a(n)$, when it exists, be the least positive integer $m$ for which $c(1),\\ldots,c(n)$ are pairwise incongruent modulo $m$.\n\nFor every $1\\le n\\le13585$, the minimum $a(n)$ exists. In this range $a(1)=1$, $a(37)=5^4=625$, and $a(n)$ is prime at every other index.",
+      "title": "Separating Ramanujan tau products through the verified range"
+    },
+    "zh": {
+      "contribution": "这项核验要检查到作者报告的最后一个下标，包括正文和附表都未列出数值的部分。",
+      "credit": "孙智伟报告了有限核验范围并给出附表。Michel Marcus 贡献了 PARI 程序。Open Math Agents 中，longvvy 核对了前一百项中排除两个例外后的情形。jmillertasirio 的待合并版本扩到两百项，并明确给出两个例外值。",
+      "motivation": "在作者报告的完整核验范围中，是否恰好只有两处最小模数不是素数？",
+      "statement": "用形式幂级数恒等式\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}$$\n定义拉马努金函数 $\\tau(k)$。令 $c(k)=\\tau(k)(\\tau(k)-1)$。对每个整数 $n\\ge1$，若存在正整数 $m$ 使 $c(1),\\ldots,c(n)$ 模 $m$ 两两不同余，就将这样的最小正整数记为 $a(n)$。\n\n对所有 $1\\le n\\le13585$，最小值 $a(n)$ 都存在。其中 $a(1)=1$，$a(37)=5^4=625$，其余下标对应的 $a(n)$ 均为素数。",
+      "title": "拉马努金函数值乘积在已核验范围内的最小区分模数"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-031502-06BE-SunTauProductDiscriminatorFinite",
+  "review_scope": {
+    "boundary_cases": "The first and thirty seventh indices have prescribed minima. The final index is included. A singleton has no unequal pair.",
+    "correspondence": {
+      "conclusion": "The minimum exists, the two exceptional values are exact, and all other minima are prime.",
+      "correspondence": "The finite product gives the exact coefficient because all later factors have constant coefficient one and every other term has degree above the index. The ordered pair condition checks each distinct pair once. Integer congruence handles signed coefficients. A least element must itself separate the values and be no greater than any other eligible modulus. No existence assumption is made.",
+      "definitions": "Indices and eligible moduli are positive integers. Coefficients and transformed values are integers. Each pair of distinct indices in the initial segment must have distinct residues.",
+      "hypotheses": "Every positive index through thirteen thousand five hundred eighty five inclusive.",
+      "reviewer": "site-review-1RMBBjx6oW2saWw4Eu5jjzreTgL3aBx7rZVtFk6DMfs",
+      "scope": "The first and thirty seventh indices have prescribed minima. The final index is included. A singleton has no unequal pair.",
+      "source_statement": "Let $\\tau(k)$ be Ramanujan’s tau function, defined by the formal power series\n$$\\sum_{k\\ge1}\\tau(k)q^k=q\\prod_{d\\ge1}(1-q^d)^{24}.$$\nSet $c(k)=\\tau(k)(\\tau(k)-1)$. For each integer $n\\ge1$, let $a(n)$, when it exists, be the least positive integer $m$ for which $c(1),\\ldots,c(n)$ are pairwise incongruent modulo $m$.\n\nFor every $1\\le n\\le13585$, the minimum $a(n)$ exists. In this range $a(1)=1$, $a(37)=5^4=625$, and $a(n)$ is prime at every other index."
+    },
+    "dependencies": "Integer polynomials, finite products, coefficients, integer congruence, order and primality.",
+    "domains": "Indices and eligible moduli are positive integers. Coefficients and transformed values are integers. Each pair of distinct indices in the initial segment must have distinct residues.",
+    "nonvacuity": "At length two the values are zero and six hundred. The least positive modulus separating them is seven.",
+    "preparer": "site-publication-39a26f97cfab47ef5e71ba0001b4f29ece4b1272",
+    "reviewer": "site-review-1RMBBjx6oW2saWw4Eu5jjzreTgL3aBx7rZVtFk6DMfs",
+    "source_sha256": "713b3ceb3d15bbb385bc7b4eae7f9cb6d088e1b2803fa7b142fe0247213b16be",
+    "target_digest": "e8f5f6d101060e57f432f2b9399646bdc4e0ad79c0d9fcdc22717ee5173d0f57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A392667, revision seventeen, lines five through seven, finite verification and exact exceptional values.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun reported the finite range and supplied the table. Michel Marcus contributed a PARI program. In Open Math Agents, longvvy checked the nonexceptional cases through one hundred. The proposed extension by jmillertasirio reaches two hundred and identifies both exceptional values.",
+    "revision": "39a26f97cfab47ef5e71ba0001b4f29ece4b1272",
+    "sha256": "713b3ceb3d15bbb385bc7b4eae7f9cb6d088e1b2803fa7b142fe0247213b16be"
+  },
+  "source_digest": "713b3ceb3d15bbb385bc7b4eae7f9cb6d088e1b2803fa7b142fe0247213b16be",
+  "sources": {
+    "README.md": {
+      "sha256": "713b3ceb3d15bbb385bc7b4eae7f9cb6d088e1b2803fa7b142fe0247213b16be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Degree.Defs\nimport Mathlib.Algebra.Polynomial.Eval.Defs\nimport Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Order.Bounds.Defs\nimport Mathlib.Order.Interval.Finset.Nat\n\nnoncomputable def sunTau (k : ℕ) : ℤ :=\n  (Polynomial.X * ∏ d ∈ Finset.Icc 1 k,\n    ((1 : Polynomial ℤ) - Polynomial.X ^ d) ^ 24).coeff k\n\nnoncomputable def sunTauProduct (k : ℕ) : ℤ :=\n  sunTau k * (sunTau k - 1)\n\ndef sunSeparates (n m : ℕ) : Prop :=\n  0 < m ∧ ∀ i j : ℕ, 1 ≤ i → i < j → j ≤ n →\n    ¬ sunTauProduct i ≡ sunTauProduct j [ZMOD (m : ℤ)]\n\ndef sunMinModulus (n m : ℕ) : Prop :=\n  IsLeast {d : ℕ | sunSeparates n d} m\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → n ≤ 13585 →\n    ∃ m : ℕ, sunMinModulus n m ∧\n      (n = 1 → m = 1) ∧ (n = 37 → m = 5 ^ 4) ∧\n      (n ≠ 1 → n ≠ 37 → m.Prime)\n",
+    "state": "preparing",
+    "target_digest": "e8f5f6d101060e57f432f2b9399646bdc4e0ad79c0d9fcdc22717ee5173d0f57"
+  },
+  "target_id": "proposition"
+}
